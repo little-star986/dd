@@ -1,0 +1,50 @@
+<view class="page theme-{{theme}} {{isLandscape ? 'landscape' : ''}}">
+  <view class="topbar">
+    <view class="top">
+      <text class="label">COUNTDOWN</text>
+      <text class="title">极简倒计时</text>
+    </view>
+    <button class="settings-btn" bindtap="onToggleSettings" aria-label="设置">⚙</button>
+  </view>
+
+  <view class="settings-panel" wx:if="{{showSettings}}">
+    <text class="panel-title">界面配色</text>
+    <view class="theme-grid">
+      <button class="theme-option {{theme === item.id ? 'active' : ''}}" wx:for="{{themes}}" wx:key="id" data-theme="{{item.id}}" bindtap="onThemeSelect">
+        <view class="swatches">
+          <text class="swatch" style="background: {{item.swatches[0]}};"></text>
+          <text class="swatch" style="background: {{item.swatches[1]}};"></text>
+          <text class="swatch" style="background: {{item.swatches[2]}};"></text>
+        </view>
+        <text>{{item.name}}</text>
+      </button>
+    </view>
+  </view>
+
+  <view class="timer">
+    <text class="time">{{displayTime}}</text>
+    <text class="state">{{statusText}}</text>
+  </view>
+
+  <view class="controls">
+    <view class="inputs">
+      <view class="field">
+        <input class="input" type="number" value="{{minutes}}" bindinput="onMinutesInput" disabled="{{isRunning}}" />
+        <text class="unit">分钟</text>
+      </view>
+      <view class="field">
+        <input class="input" type="number" value="{{seconds}}" bindinput="onSecondsInput" disabled="{{isRunning}}" />
+        <text class="unit">秒</text>
+      </view>
+    </view>
+
+    <view class="presets">
+      <button class="preset" wx:for="{{presets}}" wx:key="label" data-minutes="{{item.minutes}}" data-seconds="{{item.seconds}}" bindtap="onPresetTap">{{item.label}}</button>
+    </view>
+
+    <view class="actions">
+      <button class="primary" bindtap="onToggle">{{isRunning ? '暂停' : '开始'}}</button>
+      <button class="secondary" bindtap="onReset">重置</button>
+    </view>
+  </view>
+</view>

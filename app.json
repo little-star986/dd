@@ -1,0 +1,13 @@
+{
+  "pages": [
+    "pages/index/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "极简倒计时",
+    "navigationBarBackgroundColor": "#FAFAF8",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#FAFAF8"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}
